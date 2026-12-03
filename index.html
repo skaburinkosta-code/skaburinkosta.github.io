@@ -37,11 +37,11 @@
     <canvas id="turtlecanvas" width="600" height="600"></canvas>
     <div id="error"></div>
 
-    <!-- Движок Skulpt: запускает Python прямо в браузере -->
+    <!-- Движок Skulpt -->
     <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
 
-    <!-- ВАШ PYTHON-КОД (без turtle.done() — иначе зависнет) -->
+    <!-- ВАШ PYTHON-КОД -->
     <script type="text/python" id="python-code">
 import turtle
 import math
@@ -73,28 +73,35 @@ t.hideturtle()
 
     <!-- Запуск кода -->
     <script>
-        function outf(text) {
-            document.getElementById("error").textContent += text;
-        }
+        // Ждём полной загрузки HTML-страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            function outf(text) {
+                document.getElementById("error").textContent += text;
+            }
 
-        Sk.configure({
-            output: outf,
-            read: function (x) {
-                if (Sk.builtinFiles === undefined ||
-                    Sk.builtinFiles["files"][x] === undefined) {
-                    throw "File not found: '" + x + "'";
-                }
-                return Sk.builtinFiles["files"][x];
-            },
-            __future__: Sk.python3
-        });
+            Sk.configure({
+                output: outf,
+                read: function (x) {
+                    if (Sk.builtinFiles === undefined ||
+                        Sk.builtinFiles["files"][x] === undefined) {
+                        throw "File not found: '" + x + "'";
+                    }
+                    return Sk.builtinFiles["files"][x];
+                },
+                __future__: Sk.python3
+            });
 
-        var code = document.getElementById("python-code").textContent;
+            // 🔑 КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ: Указываем Skulpt, какой canvas использовать
+            (Sk.TurtleGraphics || (Sk.TurtleGraphics = {})).target = 'turtlecanvas';
 
-        Sk.misceval.asyncToPromise(function () {
-            return Sk.importMainWithBody("<stdin>", false, code, true);
-        }).catch(function (err) {
-            outf(err.toString());
+            var code = document.getElementById("python-code").textContent;
+
+            Sk.misceval.asyncToPromise(function () {
+                return Sk.importMainWithBody("<stdin>", false, code, true);
+            }).catch(function (err) {
+                outf(err.toString());
+            });
         });
     </script>
 
