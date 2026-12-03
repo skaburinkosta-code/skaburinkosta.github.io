@@ -3,36 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Моя страница с черепашкой</title>
+    <title>Черепашка рисует сердечко</title>
     <style>
         body {
             font-family: system-ui, -apple-system, sans-serif;
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 0 20px;
-            line-height: 1.6;
-            color: #333;
-            background-color: #fafafa;
-        }
-        h1 {
             text-align: center;
-            color: #2c3e50;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #eee;
+            margin: 0;
         }
-        p {
-            text-align: center;
-            margin-bottom: 30px;
+        h1 { font-weight: 400; }
+        #turtlecanvas {
+            border: 1px solid #444;
+            background: #000;
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+        }
+        #error {
+            color: #ff6b6b;
+            white-space: pre-wrap;
+            font-family: monospace;
+            text-align: left;
+            max-width: 600px;
+            margin: 20px auto;
         }
     </style>
 </head>
 <body>
 
-    <h1>Рисуем черепашкой на Python</h1>
-    <p>Нажмите кнопку «Run» (Запустить) в редакторе ниже, чтобы увидеть рисунок.</p>
+    <h1>❤️ Сердечко на Python</h1>
+    <canvas id="turtlecanvas" width="600" height="600"></canvas>
+    <div id="error"></div>
 
-    <!-- ВСТАВЬТЕ СЮДА ВАШ IFRAME ОТ CODDY -->
-    <figure style="margin:0;border:1px solid #424548;border-radius:8px;overflow:hidden"><iframe src="https://coddy.tech/embed-editor?lang=python&theme=dark&code=aW1wb3J0IG1hdGgKaW1wb3J0IHR1cnRsZSBhcyB0CmRlZiBoZWFydDEoTSk6CgogICAgcmV0dXJuIDE1Km1hdGguc2luKE0pKiozCgpkZWYgaGVhcnQyKE0pOgoKICAgIHJldHVybiAxMiptYXRoLmNvcyhNKS01KlwKICAgIG1hdGguY29zKDIqTSktMipcCiAgICBtYXRoLmNvcygzKk0pLVwKICAgIG1hdGguY29zKDQqTSkKCnQuc3BlZWQoMCkKdC5iZ2NvbG9yKCJibGFjayIpCgpmb3IgaSBpbiByYW5nZSAoMzgwKToKICAgIHQuZ290byhoZWFydDEoaSkqMTgsIGhlYXJ0MihpKSoxOCkKICAgIGZvciBqIGluIHJhbmdlKDEpOgogICAgICAgIHQuY29sb3IoInJlZCIpCiAgICAgICAgdC5nb3RvKDAsMCkKdC5kb25lKCkKCg&stdin=QWxpY2UKMzAK&credit=0" width="100%" height="480" style="display:block;border:0;width:100%" title="Редактор кода Python от Coddy" loading="lazy"></iframe><figcaption style="box-sizing:border-box;padding:5px 12px;font:11px/1.4 system-ui,-apple-system,sans-serif;color:rgba(255,255,255,0.6);background:#2d2e2f;border-top:1px solid #424548;text-align:right" dir="ltr">Работает на <a href="https://coddy.tech/embed" target="_blank" rel="noopener" style="color:#0077ff;font-weight:600;text-decoration:none;">Coddy</a></figcaption></figure>
-    <!-- КОНЕЦ БЛОКА IFRAME -->
+    <!-- Движок Skulpt: запускает Python прямо в браузере -->
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+
+    <!-- ВАШ PYTHON-КОД (без turtle.done() — иначе зависнет) -->
+    <script type="text/python" id="python-code">
+import turtle
+import math
+
+t = turtle.Turtle()
+t.speed(0)
+t.color("red")
+turtle.bgcolor("black")
+
+def corazon(n):
+    x = 16 * math.sin(n) ** 3
+    y = (13 * math.cos(n)
+         - 5 * math.cos(2 * n)
+         - 2 * math.cos(3 * n)
+         - math.cos(4 * n))
+    return x, y
+
+for scale in range(1, 16):
+    t.penup()
+    t.goto(0, 0)
+    t.pendown()
+    for step in range(0, 628, 2):
+        n = step / 100
+        x, y = corazon(n)
+        t.goto(x * scale, y * scale)
+
+t.hideturtle()
+    </script>
+
+    <!-- Запуск кода -->
+    <script>
+        function outf(text) {
+            document.getElementById("error").textContent += text;
+        }
+
+        Sk.configure({
+            output: outf,
+            read: function (x) {
+                if (Sk.builtinFiles === undefined ||
+                    Sk.builtinFiles["files"][x] === undefined) {
+                    throw "File not found: '" + x + "'";
+                }
+                return Sk.builtinFiles["files"][x];
+            },
+            __future__: Sk.python3
+        });
+
+        var code = document.getElementById("python-code").textContent;
+
+        Sk.misceval.asyncToPromise(function () {
+            return Sk.importMainWithBody("<stdin>", false, code, true);
+        }).catch(function (err) {
+            outf(err.toString());
+        });
+    </script>
 
 </body>
 </html>
-
