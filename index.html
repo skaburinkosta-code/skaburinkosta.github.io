@@ -16,7 +16,7 @@
         h1 { font-weight: 400; }
         #turtlecanvas {
             border: 1px solid #444;
-            background: #000;
+            background: #000; /* Цвет фона холста задаётся здесь */
             display: block;
             margin: 20px auto;
             max-width: 100%;
@@ -46,10 +46,17 @@
 import turtle
 import math
 
+# Создаём экран и задаём цвет фона через объект Screen,
+# так как в Skulpt turtle.bgcolor() напрямую не работает.
+screen = turtle.Screen()
+screen.bgcolor("black")
+
+# Включаем режим без анимации для ускорения отрисовки
+screen.tracer(0)
+
 t = turtle.Turtle()
 t.speed(0)
 t.color("red")
-turtle.bgcolor("black")
 
 def corazon(n):
     x = 16 * math.sin(n) ** 3
@@ -68,12 +75,15 @@ for scale in range(1, 16):
         x, y = corazon(n)
         t.goto(x * scale, y * scale)
 
+# Принудительно обновляем экран после завершения всех вычислений
+screen.update()
+
 t.hideturtle()
     </script>
 
     <!-- Запуск кода -->
     <script>
-        // Ждём полной загрузки HTML-страницы
+        // Ждём полной загрузки HTML-страницы, чтобы canvas точно существовал
         document.addEventListener('DOMContentLoaded', function() {
             
             function outf(text) {
@@ -92,7 +102,7 @@ t.hideturtle()
                 __future__: Sk.python3
             });
 
-            // 🔑 КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ: Указываем Skulpt, какой canvas использовать
+            // 🔑 КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ №1: Указываем Skulpt, какой canvas использовать
             (Sk.TurtleGraphics || (Sk.TurtleGraphics = {})).target = 'turtlecanvas';
 
             var code = document.getElementById("python-code").textContent;
