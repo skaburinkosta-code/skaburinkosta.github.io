@@ -14,13 +14,13 @@
             margin: 0;
         }
         h1 { font-weight: 400; }
-        /* Стили для контейнера, в который Skulpt встроит свой canvas */
         #turtle-container {
-            width: 600px;
-            height: 600px;
+            width: 700px;
+            height: 700px;
+            max-width: 100vw;
             margin: 20px auto;
             border: 1px solid #444;
-            background: #000; /* Цвет фона задаётся здесь */
+            background: #000;
         }
         #error {
             color: #ff6b6b;
@@ -35,53 +35,43 @@
 <body>
 
     <h1>❤️ Сердечко на Python</h1>
-    
-    <!-- 🔑 КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ: Skulpt ожидает DIV-контейнер, а не готовый CANVAS -->
     <div id="turtle-container"></div>
-    
     <div id="error"></div>
 
-    <!-- Движок Skulpt -->
     <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
 
-    <!-- ВАШ PYTHON-КОД -->
     <script type="text/python" id="python-code">
-import turtle
 import math
+import turtle
 
-# Создаём экран и задаём цвет фона
+# В Skulpt фон задаётся через объект Screen, а не через модуль
 screen = turtle.Screen()
 screen.bgcolor("black")
 
+# Явный объект черепашки
 t = turtle.Turtle()
 t.speed(0)
 t.color("red")
 
-def corazon(n):
-    x = 16 * math.sin(n) ** 3
-    y = (13 * math.cos(n)
-         - 5 * math.cos(2 * n)
-         - 2 * math.cos(3 * n)
-         - math.cos(4 * n))
-    return x, y
+def heart1(M):
+    return 15 * math.sin(M) ** 3
 
-for scale in range(1, 16):
-    t.penup()
+def heart2(M):
+    return (12 * math.cos(M)
+            - 5 * math.cos(2 * M)
+            - 2 * math.cos(3 * M)
+            - math.cos(4 * M))
+
+for i in range(380):
+    t.goto(heart1(i) * 18, heart2(i) * 18)
     t.goto(0, 0)
-    t.pendown()
-    for step in range(0, 628, 2):
-        n = step / 100
-        x, y = corazon(n)
-        t.goto(x * scale, y * scale)
 
 t.hideturtle()
     </script>
 
-    <!-- Запуск кода -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            
             function outf(text) {
                 document.getElementById("error").textContent += text;
             }
@@ -98,7 +88,6 @@ t.hideturtle()
                 __future__: Sk.python3
             });
 
-            // 🔑 КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ: Указываем ID DIV-контейнера, а не canvas
             (Sk.TurtleGraphics || (Sk.TurtleGraphics = {})).target = 'turtle-container';
 
             var code = document.getElementById("python-code").textContent;
