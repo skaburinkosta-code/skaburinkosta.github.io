@@ -14,12 +14,13 @@
             margin: 0;
         }
         h1 { font-weight: 400; }
-        #turtlecanvas {
-            border: 1px solid #444;
-            background: #000; /* Цвет фона холста задаётся здесь */
-            display: block;
+        /* Стили для контейнера, в который Skulpt встроит свой canvas */
+        #turtle-container {
+            width: 600px;
+            height: 600px;
             margin: 20px auto;
-            max-width: 100%;
+            border: 1px solid #444;
+            background: #000; /* Цвет фона задаётся здесь */
         }
         #error {
             color: #ff6b6b;
@@ -34,7 +35,10 @@
 <body>
 
     <h1>❤️ Сердечко на Python</h1>
-    <canvas id="turtlecanvas" width="600" height="600"></canvas>
+    
+    <!-- 🔑 КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ: Skulpt ожидает DIV-контейнер, а не готовый CANVAS -->
+    <div id="turtle-container"></div>
+    
     <div id="error"></div>
 
     <!-- Движок Skulpt -->
@@ -46,13 +50,9 @@
 import turtle
 import math
 
-# Создаём экран и задаём цвет фона через объект Screen,
-# так как в Skulpt turtle.bgcolor() напрямую не работает.
+# Создаём экран и задаём цвет фона
 screen = turtle.Screen()
 screen.bgcolor("black")
-
-# Включаем режим без анимации для ускорения отрисовки
-screen.tracer(0)
 
 t = turtle.Turtle()
 t.speed(0)
@@ -75,15 +75,11 @@ for scale in range(1, 16):
         x, y = corazon(n)
         t.goto(x * scale, y * scale)
 
-# Принудительно обновляем экран после завершения всех вычислений
-screen.update()
-
 t.hideturtle()
     </script>
 
     <!-- Запуск кода -->
     <script>
-        // Ждём полной загрузки HTML-страницы, чтобы canvas точно существовал
         document.addEventListener('DOMContentLoaded', function() {
             
             function outf(text) {
@@ -102,8 +98,8 @@ t.hideturtle()
                 __future__: Sk.python3
             });
 
-            // 🔑 КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ №1: Указываем Skulpt, какой canvas использовать
-            (Sk.TurtleGraphics || (Sk.TurtleGraphics = {})).target = 'turtlecanvas';
+            // 🔑 КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ: Указываем ID DIV-контейнера, а не canvas
+            (Sk.TurtleGraphics || (Sk.TurtleGraphics = {})).target = 'turtle-container';
 
             var code = document.getElementById("python-code").textContent;
 
