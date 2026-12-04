@@ -61,28 +61,28 @@
 
 
 # 61 СОЗДАНИЕ ОКНА (TKINTER)
-import tkinter as tk;
-root = tk.Tk()
+#import tkinter as tk;
+#root = tk.Tk()
 # # 65 КНОПКА (BUTTON)
-btn = tk.Button(root, text = "sex" )
-btn.place(relx=0.5, rely=0.5, anchor="center")
-btn.config(fg="red", bg= "yellow")
+#btn = tk.Button(root, text = "sex" )
+#btn.place(relx=0.5, rely=0.5, anchor="center")
+#btn.config(fg="red", bg= "yellow")
 # # 66 НАДПИСЬ (LABEL)
-lbl = tk.Label(root, text="Привет")
-lbl.place(relx=0.47, rely=0.3 )
+#lbl = tk.Label(root, text="Привет")
+#lbl.place(relx=0.47, rely=0.3 )
 # # 68 ЦВЕТ ТЕКСТА/ФОНА
-lbl.config(fg="red", bg= "yellow")
+#lbl.config(fg="red", bg= "yellow")
 # # 67 ПОЛЕ ВВОДА (ENTRY)
-ent = tk.Entry(root)
-ent.place (relx= 0.8, rely=0.9)
+#ent = tk.Entry(root)
+#ent.place (relx= 0.8, rely=0.9)
 # # 62 ЦВЕТ ОКНА
-root.config (bg="lightblue")
+#root.config (bg="lightblue")
 # # 63 РАЗМЕР ОКНА
-root.geometry("800x800")
+#root.geometry("800x800")
 # # 64 ЗАПРЕТ ИЗМЕНЕНИЙ РАЗМЕРА
 # root.resizable(False, False)
-root.title("Окно 1")
-root.mainloop()
+#root.title("Окно 1")
+#root.mainloop()
 
 
 # 69 RANDIT (ЦЕЛОЕ ЧИСЛО)
